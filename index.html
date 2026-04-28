@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jatin Pant — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            scroll-behavior: smooth
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            overflow-x: hidden
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3)
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.6)
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        @keyframes borderGlow {
+
+            0%,
+            100% {
+                border-color: rgba(59, 130, 246, 0.4)
+            }
+
+            50% {
+                border-color: rgba(249, 115, 22, 0.6)
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp .8s ease forwards;
+            opacity: 0
+        }
+
+        .fade-up-d1 {
+            animation-delay: .1s
+        }
+
+        .fade-up-d2 {
+            animation-delay: .2s
+        }
+
+        .fade-up-d3 {
+            animation-delay: .3s
+        }
+
+        .fade-up-d4 {
+            animation-delay: .4s
+        }
+
+        .fade-up-d5 {
+            animation-delay: .5s
+        }
+
+        .fade-up-d6 {
+            animation-delay: .6s
+        }
+
+        .fade-up-d7 {
+            animation-delay: .7s
+        }
+
+        .slide-in {
+            animation: slideIn .6s ease forwards;
+            opacity: 0
+        }
+
+        .scale-in {
+            animation: scaleIn .5s ease forwards;
+            opacity: 0
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-hover {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 3D Tilt Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.1s ease-out;
+        }
+
+        .tilt-inner {
+            transform: translateZ(50px);
+        }
+
+        /* Floating 3D Elements */
+        .floating-shape {
+            position: absolute;
+            z-index: -1;
+            filter: blur(60px);
+            opacity: 0.4;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-3d 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes float-3d {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translate(100px, 50px) rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: translate(-50px, 100px) rotate(360deg) scale(0.8);
+            }
+        }
+
+        /* Hero Text 3D */
+        .text-3d {
+            text-shadow: 0 1px 0 #ccc,
+                0 2px 0 #c9c9c9,
+                0 3px 0 #bbb,
+                0 4px 0 #b9b9b9,
+                0 5px 0 #aaa,
+                0 6px 1px rgba(0, 0, 0, .1),
+                0 0 5px rgba(0, 0, 0, .1),
+                0 1px 3px rgba(0, 0, 0, .3),
+                0 3px 5px rgba(0, 0, 0, .2),
+                0 5px 10px rgba(0, 0, 0, .25),
+                0 10px 10px rgba(0, 0, 0, .2),
+                0 20px 20px rgba(0, 0, 0, .15);
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.8), rgba(249, 115, 22, 0.8), transparent);
+        }
+
+        .timeline-card {
+            animation: borderGlow 4s ease infinite;
+            transform-style: preserve-3d;
+        }
+
+        .timeline-card:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .timeline-dot {
+            animation: glowPulse 3s ease infinite;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .hero-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .skill-bar {
+            transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .project-card {
+            transition: all .5s cubic-bezier(.23, 1, .32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: center center;
+        }
+
+        @media(max-width:768px) {
+            .timeline-line {
+                left: 20px
+            }
+
+            .timeline-dot {
+                left: 20px
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { accent: '#3b82f6', accent2: '#f97316' } } } }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full bg-[#050505] text-white grid-bg">
+    <!-- 3D Decorative Background Elements -->
+    <div class="floating-shape bg-accent w-[400px] h-[400px] top-[-100px] left-[-100px]"></div>
+    <div class="floating-shape bg-accent2 w-[300px] h-[300px] bottom-[10%] right-[-50px]" style="animation-delay: -5s;">
+    </div>
+    <div class="floating-shape bg-purple-600 w-[250px] h-[250px] top-[40%] left-[60%]" style="animation-delay: -10s;">
+    </div>
+
+    <div id="app" class="w-full h-full overflow-auto"><!-- Nav -->
+        <nav class="fixed top-0 left-0 right-0 z-50 glass"
+            style="background:rgba(0,0,0,0.8);backdrop-filter:blur(20px)">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"><span
+                    class="text-lg font-bold tracking-tight" id="nav-name">JP<span class="text-accent">.</span></span>
+                <div class="hidden md:flex gap-8 text-sm mono tracking-wider"><a href="#about"
+                        class="text-gray-400 hover:text-white transition">About</a> <a href="#achievements"
+                        class="text-gray-400 hover:text-white transition">Achievements</a> <a href="#projects"
+                        class="text-gray-400 hover:text-white transition">Projects</a> <a href="#contact"
+                        class="text-gray-400 hover:text-white transition">Contact</a>
+                </div>
+            </div>
+        </nav><!-- Hero -->
+        <section class="w-full flex items-center justify-center px-6"
+            style="min-height:100%;padding-top:100px;padding-bottom:60px">
+            <div class="text-center max-w-3xl">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-6 fade-up">
+                    PORTFOLIO — 2026
+                </div>
+                <h1 id="el-hero-heading"
+                    class="text-5xl md:text-7xl font-extrabold leading-tight mb-6 fade-up fade-up-d1 text-3d"
+                    style="background:linear-gradient(135deg,#fff 40%,#3b82f6 70%,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                    Turning Ideas into Impact</h1>
+                <p id="el-hero-sub" class="text-lg md:text-xl text-gray-400 mb-10 fade-up fade-up-d2 mono">Ideathon
+                    Winner | Innovator | Problem Solver</p><a href="#achievements"
+                    class="hero-btn inline-flex items-center gap-3 px-8 py-4 rounded-full border border-accent/40 text-white font-semibold fade-up fade-up-d3">
+                    <span>Explore My Journey</span> <i data-lucide="arrow-down" style="width:18px;height:18px"></i> </a>
+                <div class="mt-16 flex justify-center gap-12 fade-up fade-up-d4 mono text-sm">
+                    <div>
+                        <span class="text-3xl font-bold text-accent">4+</span><br><span
+                            class="text-gray-500">Wins</span>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold text-accent2">10+</span><br><span
+                            class="text-gray-500">Projects</span>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold text-white">∞</span><br><span
+                            class="text-gray-500">Curiosity</span>
+                    </div>
+                </div>
+            </div>
+        </section><!-- About -->
+        <section id="about" class="w-full px-6 py-24">
+            <div class="max-w-4xl mx-auto">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-4 fade-up">
+                    01 — ABOUT
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 fade-up fade-up-d1">The Origin Story</h2>
+                <div class="glass rounded-2xl p-8 md:p-12 fade-up fade-up-d2">
+                    <p id="el-about" class="text-gray-300 leading-relaxed text-lg">It started with a blank terminal.
+                        <br>And an insatiable curiosity. As a first-year Computer Science student, I didn't just
+                        learn
+                        to code — I learned to think differently. From debugging my first "Hello World" to
+                        architecting solutions that won national-level ideathons, every late night and every failed
+                        prototype fueled a relentless drive. My philosophy is simple: <span
+                            class="text-white font-semibold">consistency compounds</span>. While others chased
+                        shortcuts, I stacked small wins — one hackathon, one prototype, one pitch at a time — until
+                        the results became impossible to ignore. Today, I'm not just participating; I'm <span
+                            class="text-accent font-semibold">building solutions that matter</span>.
+                    </p>
+                </div>
+            </div>
+        </section><!-- Achievements Timeline -->
+        <section id="achievements" class="w-full px-6 py-24">
+            <div class="max-w-5xl mx-auto">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-4 fade-up">
+                    02 — ACHIEVEMENTS
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 fade-up fade-up-d1">The Trophy Wall</h2>
+                <p class="text-gray-500 mb-16 fade-up fade-up-d2 mono text-sm">Every milestone tells a story of
+                    persistence.</p>
+                <div class="relative">
+                    <div class="timeline-line hidden md:block"></div><!-- Achievement 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center mb-16 fade-up fade-up-d1">
+                        <div class="md:w-1/2 md:pr-16 md:text-right mb-4 md:mb-0">
+                            <div class="timeline-card tilt-card glass rounded-xl p-6 inline-block text-left transition-all duration-300 cursor-default"
+                                style="border:1px solid rgba(59,130,246,0.3)">
+                                <div class="tilt-inner">
+                                    <div class="text-4xl mb-3">
+                                        🥇
+                                    </div>
+                                    <div class="mono text-xs text-accent mb-2 tracking-wider">
+                                        1ST PLACE
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-1">Built for Bharat</h3>
+                                    <p class="text-gray-400 text-sm">Chandigarh — National Level</p>
+                                    <p class="text-gray-500 text-xs mt-3 mono">Innovative solution for India's
+                                        real-world
+                                        challenges</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-dot bg-accent hidden md:block" style="top:30px"></div>
+                        <div class="md:w-1/2 md:pl-16"></div>
+                    </div><!-- Achievement 2 -->
+                    <div class="relative flex flex-col md:flex-row items-center mb-16 fade-up fade-up-d2">
+                        <div class="md:w-1/2 md:pr-16"></div>
+                        <div class="timeline-dot hidden md:block" style="top:30px;background:#c0c0c0"></div>
+                        <div class="md:w-1/2 md:pl-16 mb-4 md:mb-0">
+                            <div class="timeline-card tilt-card glass rounded-xl p-6 inline-block text-left transition-all duration-300 cursor-default"
+                                style="border:1px solid rgba(192,192,192,0.3)">
+                                <div class="tilt-inner">
+                                    <div class="text-4xl mb-3">
+                                        🥈
+                                    </div>
+                                    <div class="mono text-xs text-gray-300 mb-2 tracking-wider">
+                                        2ND PLACE
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-1">Lakshyagraha 4.0</h3>
+                                    <p class="text-gray-400 text-sm">Tech Innovation Challenge</p>
+                                    <p class="text-gray-500 text-xs mt-3 mono">Pushing boundaries in luxury-tech
+                                        convergence
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- Achievement 3 -->
+                    <div class="relative flex flex-col md:flex-row items-center mb-16 fade-up fade-up-d3">
+                        <div class="md:w-1/2 md:pr-16 md:text-right mb-4 md:mb-0">
+                            <div class="timeline-card tilt-card glass rounded-xl p-6 inline-block text-left transition-all duration-300 cursor-default"
+                                style="border:1px solid rgba(192,192,192,0.3)">
+                                <div class="tilt-inner">
+                                    <div class="text-4xl mb-3">
+                                        🥈
+                                    </div>
+                                    <div class="mono text-xs text-gray-300 mb-2 tracking-wider">
+                                        2ND PLACE
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-1">Ideathon Competition</h3>
+                                    <p class="text-gray-400 text-sm">Campus-wide Innovation Battle</p>
+                                    <p class="text-gray-500 text-xs mt-3 mono">Transforming idle resources into active
+                                        solutions</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-dot hidden md:block" style="top:30px;background:#c0c0c0"></div>
+                        <div class="md:w-1/2 md:pl-16"></div>
+                    </div><!-- Achievement 4 -->
+                    <div class="relative flex flex-col md:flex-row items-center mb-16 fade-up fade-up-d4">
+                        <div class="md:w-1/2 md:pr-16"></div>
+                        <div class="timeline-dot hidden md:block" style="top:30px;background:#cd7f32"></div>
+                        <div class="md:w-1/2 md:pl-16 mb-4 md:mb-0">
+                            <div class="timeline-card tilt-card glass rounded-xl p-6 inline-block text-left transition-all duration-300 cursor-default"
+                                style="border:1px solid rgba(249,115,22,0.3)">
+                                <div class="tilt-inner">
+                                    <div class="text-4xl mb-3">
+                                        🥉
+                                    </div>
+                                    <div class="mono text-xs text-accent2 mb-2 tracking-wider">
+                                        3RD PLACE
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-1">SCI VISION Ideathon</h3>
+                                    <p class="text-gray-400 text-sm">Science &amp; Technology Forum</p>
+                                    <p class="text-gray-500 text-xs mt-3 mono">Visionary approach to scientific
+                                        problem-solving</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- Upcoming -->
+                    <div class="relative flex flex-col md:flex-row items-center fade-up fade-up-d5">
+                        <div class="md:w-1/2 md:pr-16 md:text-right mb-4 md:mb-0">
+                            <div
+                                class="glass rounded-xl p-6 inline-block text-left border border-dashed border-gray-700 opacity-60 cursor-default">
+                                <div class="text-4xl mb-3">
+                                    🚀
+                                </div>
+                                <div class="mono text-xs text-gray-500 mb-2 tracking-wider">
+                                    NEXT UP
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-400 mb-1">More victories loading...</h3>
+                                <p class="text-gray-600 text-sm">The journey never stops</p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot hidden md:block"
+                            style="top:30px;background:rgba(255,255,255,0.2);animation:none"></div>
+                        <div class="md:w-1/2 md:pl-16"></div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Projects -->
+        <section id="projects" class="w-full px-6 py-24">
+            <div class="max-w-5xl mx-auto">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-4 fade-up">
+                    03 — PROJECTS
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 fade-up fade-up-d1">Built to Solve</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="project-card tilt-card glass rounded-2xl p-8 cursor-default fade-up fade-up-d2">
+                        <div class="tilt-inner">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center">
+                                    <i data-lucide="globe" style="width:20px;height:20px;color:#3b82f6"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">Secura AI</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed"><span
+                                    class="text-white font-medium">Problem:</span> Users are exposed to cyber
+                                threats and scams. <span class="text-white font-medium">Solution:</span>
+                                Real-time threat detection and smart alerts using AI.
+                                <span class="text-accent block mt-2 font-bold tracking-wider text-xs">🥇 WINNER — BUILT
+                                    FOR BHARAT</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="project-card tilt-card glass rounded-2xl p-8 cursor-default fade-up fade-up-d3">
+                        <div class="tilt-inner">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-accent2/20 flex items-center justify-center">
+                                    <i data-lucide="zap" style="width:20px;height:20px;color:#f97316"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">CAST</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed"><span
+                                    class="text-white font-medium">Problem:</span> Underutilized campus resources waste
+                                energy. <span class="text-white font-medium">Solution:</span> IoT system that repurposes
+                                idle infrastructure. <span
+                                    class="text-accent2 block mt-2 font-bold tracking-wider text-xs">🥈 2ND PLACE — IDLE
+                                    ZONE</span></p>
+                        </div>
+                    </div>
+                    <div class="project-card tilt-card glass rounded-2xl p-8 cursor-default fade-up fade-up-d4">
+                        <div class="tilt-inner">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                    <i data-lucide="sparkles" style="width:20px;height:20px;color:#a855f7"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">LuxTech Vision</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed"><span
+                                    class="text-white font-medium">Problem:</span> Luxury brands struggle with
+                                personalization. <span class="text-white font-medium">Solution:</span> AI-powered
+                                experience engine. <span
+                                    class="text-purple-400 block mt-2 font-bold tracking-wider text-xs">🥈 2ND PLACE —
+                                    LUXURIOUS 4.0</span></p>
+                        </div>
+                    </div>
+                    <div class="project-card tilt-card glass rounded-2xl p-8 cursor-default fade-up fade-up-d5">
+                        <div class="tilt-inner">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                    <i data-lucide="microscope" style="width:20px;height:20px;color:#22c55e"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">SciScope</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed"><span
+                                    class="text-white font-medium">Problem:</span> Scientific data is inaccessible.
+                                <span class="text-white font-medium">Solution:</span> Visual tool for complex data.
+                                <span class="text-green-400 block mt-2 font-bold tracking-wider text-xs">🥉 3RD PLACE —
+                                    SCI VISION</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Skills -->
+        <section class="w-full px-6 py-24">
+            <div class="max-w-4xl mx-auto">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-4 fade-up">
+                    04 — SKILLS
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 fade-up fade-up-d1">Toolbox</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass rounded-xl p-6 fade-up fade-up-d2">
+                        <div class="flex items-center gap-2 mb-5">
+                            <i data-lucide="code-2" style="width:18px;height:18px;color:#3b82f6"></i><span
+                                class="font-bold text-sm">Programming</span>
+                        </div>
+                        <div class="space-y-3" id="skills-prog">
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>Python</span><span>85%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-accent" style="width:0%" data-w="85%">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>JavaScript</span><span>75%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-accent" style="width:0%" data-w="75%">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>C/C++</span><span>70%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-accent" style="width:0%" data-w="70%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass rounded-xl p-6 fade-up fade-up-d3">
+                        <div class="flex items-center gap-2 mb-5">
+                            <i data-lucide="palette" style="width:18px;height:18px;color:#f97316"></i><span
+                                class="font-bold text-sm">Design</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>UI/UX</span><span>80%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-accent2" style="width:0%" data-w="80%">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>Figma</span><span>75%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-accent2" style="width:0%" data-w="75%">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>Prototyping</span><span>70%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-accent2" style="width:0%" data-w="70%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass rounded-xl p-6 fade-up fade-up-d4">
+                        <div class="flex items-center gap-2 mb-5">
+                            <i data-lucide="wrench" style="width:18px;height:18px;color:#a855f7"></i><span
+                                class="font-bold text-sm">Tools</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>Git/GitHub</span><span>85%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-purple-500" style="width:0%"
+                                        data-w="85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>VS Code</span><span>90%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-purple-500" style="width:0%"
+                                        data-w="90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mono text-gray-400 mb-1">
+                                    <span>Linux</span><span>65%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/5">
+                                    <div class="skill-bar h-full rounded-full bg-purple-500" style="width:0%"
+                                        data-w="65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Growth Journey -->
+        <section class="w-full px-6 py-24">
+            <div class="max-w-4xl mx-auto">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-4 fade-up">
+                    05 — GROWTH
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 fade-up fade-up-d1">The Arc</h2>
+                <div class="flex flex-col md:flex-row gap-4 fade-up fade-up-d2">
+                    <div
+                        class="flex-1 glass rounded-xl p-6 relative overflow-hidden group glass-hover transition-all duration-300">
+                        <div
+                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent/0 via-accent to-accent/0">
+                        </div>
+                        <div class="mono text-xs text-accent mb-3">
+                            YEAR 1
+                        </div>
+                        <h3 class="font-bold mb-2">The Foundation</h3>
+                        <p class="text-gray-400 text-sm">First lines of code. Learning syntax, logic, and the art of
+                            debugging at 2 AM. Building the discipline that would fuel everything ahead.</p>
+                    </div>
+                    <div class="flex items-center justify-center text-gray-600 hidden md:flex">
+                        <i data-lucide="chevron-right" style="width:24px;height:24px"></i>
+                    </div>
+                    <div
+                        class="flex-1 glass rounded-xl p-6 relative overflow-hidden group glass-hover transition-all duration-300">
+                        <div
+                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent2/0 via-accent2 to-accent2/0">
+                        </div>
+                        <div class="mono text-xs text-accent2 mb-3">
+                            YEAR 2
+                        </div>
+                        <h3 class="font-bold mb-2">The Competitor</h3>
+                        <p class="text-gray-400 text-sm">First ideathon entry. First loss. First lesson. Then the wins
+                            started — one after another. Consistency turned into confidence.</p>
+                    </div>
+                    <div class="flex items-center justify-center text-gray-600 hidden md:flex">
+                        <i data-lucide="chevron-right" style="width:24px;height:24px"></i>
+                    </div>
+                    <div
+                        class="flex-1 glass rounded-xl p-6 relative overflow-hidden group glass-hover transition-all duration-300">
+                        <div
+                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500/0 via-purple-500 to-purple-500/0">
+                        </div>
+                        <div class="mono text-xs text-purple-400 mb-3">
+                            NOW
+                        </div>
+                        <h3 class="font-bold mb-2">The Innovator</h3>
+                        <p class="text-gray-400 text-sm">Building real solutions. Winning national competitions. Not
+                            just writing code — creating impact. And this is only the beginning.</p>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Contact -->
+        <section id="contact" class="w-full px-6 py-24">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="mono text-xs tracking-[0.3em] text-accent mb-4 fade-up">
+                    06 — CONNECT
+                </div>
+                <h2 id="el-contact-cta" class="text-3xl md:text-5xl font-bold mb-6 fade-up fade-up-d1">Let's Build
+                    Something Meaningful</h2>
+                <p class="text-gray-400 mb-10 fade-up fade-up-d2">Got an idea? A challenge? A collaboration in mind?
+                    Let's talk.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center fade-up fade-up-d3"><a id="el-email-link"
+                        href="mailto:jatinpant@email.com"
+                        class="hero-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-accent text-white font-semibold">
+                        <i data-lucide="mail" style="width:18px;height:18px"></i> <span>Email Me</span> </a> <a
+                        href="https://linkedin.com/in/jatinpant" target="_blank" rel="noopener noreferrer"
+                        class="hero-btn inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 text-white font-semibold">
+                        <i data-lucide="linkedin" style="width:18px;height:18px"></i> <span>LinkedIn</span> </a>
+                </div>
+            </div>
+        </section><!-- Footer -->
+        <footer class="w-full px-6 py-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4"><span
+                    class="text-gray-600 text-sm mono">© 2025 Jatin Pant</span> <span
+                    class="text-gray-700 text-xs mono">Built with passion &amp; persistence</span>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const defaultConfig = {
+            hero_heading: "Turning Ideas into Impact",
+            hero_subheading: "Ideathon Winner | Innovator | Problem Solver",
+            about_text: document.getElementById('el-about').innerHTML,
+            contact_cta: "Let's Build Something Meaningful",
+            contact_email: "jatinpant@email.com",
+            background_color: "#000000",
+            surface_color: "rgba(255,255,255,0.03)",
+            text_color: "#ffffff",
+            primary_action_color: "#3b82f6",
+            secondary_action_color: "#f97316",
+            font_family: "Syne",
+            font_size: 16
+        };
+
+        function applyConfig(config) {
+            const h = config.hero_heading || defaultConfig.hero_heading;
+            const s = config.hero_subheading || defaultConfig.hero_subheading;
+            const a = config.about_text || defaultConfig.about_text;
+            const c = config.contact_cta || defaultConfig.contact_cta;
+            const e = config.contact_email || defaultConfig.contact_email;
+            const bg = config.background_color || defaultConfig.background_color;
+            const txt = config.text_color || defaultConfig.text_color;
+            const pa = config.primary_action_color || defaultConfig.primary_action_color;
+            const sa = config.secondary_action_color || defaultConfig.secondary_action_color;
+            const ff = config.font_family || defaultConfig.font_family;
+            const fs = config.font_size || defaultConfig.font_size;
+
+            document.getElementById('el-hero-heading').textContent = h;
+            document.getElementById('el-hero-sub').textContent = s;
+            document.getElementById('el-about').innerHTML = a;
+            document.getElementById('el-contact-cta').textContent = c;
+            document.getElementById('el-email-link').href = 'mailto:' + e;
+
+            document.body.style.backgroundColor = bg;
+            document.body.style.color = txt;
+            document.body.style.fontFamily = `${ff}, Syne, sans-serif`;
+
+            const baseSize = fs;
+            document.querySelectorAll('h1').forEach(el => el.style.fontSize = '');
+            document.querySelectorAll('h2').forEach(el => el.style.fontSize = (baseSize * 2) + 'px');
+            document.querySelectorAll('p, span').forEach(el => {
+                if (!el.closest('.mono') && !el.classList.contains('mono')) return;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => { applyConfig(config); },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+                    ],
+                    borderables: [],
+                    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+                    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["hero_heading", config.hero_heading || defaultConfig.hero_heading],
+                    ["hero_subheading", config.hero_subheading || defaultConfig.hero_subheading],
+                    ["about_text", config.about_text || defaultConfig.about_text],
+                    ["contact_cta", config.contact_cta || defaultConfig.contact_cta],
+                    ["contact_email", config.contact_email || defaultConfig.contact_email]
+                ])
+            });
+        }
+
+        // Intersection observer for animations
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.style.animationPlayState = 'running'; obs.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up,.slide-in,.scale-in').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            obs.observe(el);
+        });
+
+        // Skill bars animation
+        const skillObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.skill-bar').forEach(bar => { bar.style.width = bar.dataset.w; });
+                    skillObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.glass').forEach(el => { if (el.querySelector('.skill-bar')) skillObs.observe(el); });
+
+        lucide.createIcons();
+
+        // 3D Tilt Implementation
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Parallax Effect for Background Shapes
+        document.addEventListener('mousemove', e => {
+            const moveX = (e.clientX - window.innerWidth / 2) / 50;
+            const moveY = (e.clientY - window.innerHeight / 2) / 50;
+            document.querySelectorAll('.floating-shape').forEach(shape => {
+                shape.style.translate = `${moveX}px ${moveY}px`;
+            });
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9f35f8b927f1a821',t:'MTc3NzM3ODMwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
